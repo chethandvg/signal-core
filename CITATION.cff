@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Signal core"
+abstract: "Oscillators, envelopes, noise, filters, reverb and WAV I/O in Rust for Python and WebAssembly, with Lean 4 proofs about the moving-average filter and aliasing."
+authors:
+  - given-names: "Chethan"
+    family-names: "Dandebala Venkatarama"
+    alias: "chethandvg"
+    orcid: "https://orcid.org/0009-0006-6099-343X"
+repository-code: "https://github.com/chethandvg/signal-core"
+url: "https://chethandvg.github.io/frequencies-of-life/repos/signal-core/"
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-11-07"
+keywords:
+  - dsp
+  - audio
+  - webassembly
+  - lean4
+  - formal-verification
+  - sonification

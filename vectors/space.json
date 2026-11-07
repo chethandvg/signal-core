@@ -1,0 +1,262 @@
+{
+ "schema": "golden-vectors@1",
+ "description": "pan and mix_into against lifesound.py.",
+ "tolerance": {
+  "rel": 1e-12,
+  "abs": 1e-12
+ },
+ "cases": [
+  {
+   "claim": "signal:PAN-EQUAL-POWER",
+   "fn": "pan",
+   "args": [
+    [
+     1.0,
+     0.5,
+     -0.25
+    ],
+    -1.0
+   ],
+   "expected": [
+    1.0,
+    0.0,
+    0.5,
+    0.0,
+    -0.25,
+    -0.0
+   ],
+   "note": "hard left"
+  },
+  {
+   "claim": "signal:PAN-EQUAL-POWER",
+   "fn": "pan",
+   "args": [
+    [
+     1.0,
+     0.5,
+     -0.25
+    ],
+    0.0
+   ],
+   "expected": [
+    0.7071067811865476,
+    0.7071067811865476,
+    0.3535533905932738,
+    0.3535533905932738,
+    -0.1767766952966369,
+    -0.1767766952966369
+   ],
+   "note": "centre: both channels times cos(pi/4)"
+  },
+  {
+   "claim": "signal:PAN-EQUAL-POWER",
+   "fn": "pan",
+   "args": [
+    [
+     1.0,
+     0.5,
+     -0.25
+    ],
+    1.0
+   ],
+   "expected": [
+    6.123233995736766e-17,
+    1.0,
+    3.061616997868383e-17,
+    0.5,
+    -1.5308084989341915e-17,
+    -0.25
+   ],
+   "note": "hard right"
+  },
+  {
+   "claim": "signal:PAN-EQUAL-POWER",
+   "fn": "pan",
+   "args": [
+    [
+     1.0,
+     0.5,
+     -0.25
+    ],
+    0.3
+   ],
+   "expected": [
+    0.5224985647159489,
+    0.8526401643540922,
+    0.26124928235797445,
+    0.4263200821770461,
+    -0.13062464117898723,
+    -0.21316004108852304
+   ]
+  },
+  {
+   "claim": "signal:MIX-INTO-MATCHES-REFERENCE",
+   "fn": "mix_into",
+   "args": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     2.0,
+     3.0
+    ],
+    1,
+    0.002,
+    0.5,
+    1000
+   ],
+   "expected": [
+    0.0,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "claim": "signal:MIX-INTO-MATCHES-REFERENCE",
+   "fn": "mix_into",
+   "args": [
+    [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    1,
+    0.004,
+    1.0,
+    1000
+   ],
+   "expected": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    1.1,
+    1.1
+   ],
+   "note": "clipped at the end"
+  },
+  {
+   "claim": "signal:MIX-INTO-MATCHES-REFERENCE",
+   "fn": "mix_into",
+   "args": [
+    [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    [
+     1.0
+    ],
+    1,
+    0.006,
+    1.0,
+    1000
+   ],
+   "expected": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "note": "starts at the end: no change"
+  },
+  {
+   "claim": "signal:MIX-INTO-MATCHES-REFERENCE",
+   "fn": "mix_into",
+   "args": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     -1.0,
+     2.0,
+     -2.0
+    ],
+    2,
+    0.001,
+    1.0,
+    1000
+   ],
+   "expected": [
+    0.0,
+    0.0,
+    1.0,
+    -1.0,
+    2.0,
+    -2.0,
+    0.0,
+    0.0
+   ],
+   "note": "stereo, from frame 1"
+  },
+  {
+   "claim": "signal:MIX-INTO-MATCHES-REFERENCE",
+   "fn": "mix_into",
+   "args": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0
+    ],
+    1,
+    0.0025,
+    1.0,
+    1000
+   ],
+   "expected": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "2.5 samples rounds to frame 2"
+  }
+ ]
+}

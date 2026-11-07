@@ -1,0 +1,30 @@
+[package]
+name = "signal-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Oscillators, envelopes, noise, filters, reverb and WAV I/O in Rust for Python and WebAssembly, with Lean 4 proofs about the moving-average filter and aliasing."
+license = "Apache-2.0"
+authors = ["Chethan Dandebala Venkatarama"]
+repository = "https://github.com/chethandvg/signal-core"
+homepage = "https://chethandvg.github.io/frequencies-of-life/repos/signal-core/"
+readme = "README.md"
+keywords = ["dsp", "audio", "webassembly", "lean4", "formal-verification"]
+categories = ["mathematics", "science"]
+include = ["/src", "/README.md", "/LICENSE", "/NOTICE", "/CHANGELOG.md"]
+
+[dependencies]
+rhythm-units = { git = "https://github.com/chethandvg/rhythm-units", tag = "v0.1.0" }
+# Local form: rhythm-units = { path = "../rhythm-units" }
+rustfft = "6.4.1"
+
+[dev-dependencies]
+golden-vectors = { git = "https://github.com/chethandvg/evidence-kernel", tag = "v0.1.0" }
+# Local form: golden-vectors = { path = "../evidence-kernel/crates/golden-vectors" }
+proptest = "1.12.0"
+# float_roundtrip parses every vector number exactly, so zero-tolerance cases are reliable.
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

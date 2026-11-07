@@ -1,0 +1,112 @@
+{
+ "schema": "golden-vectors@1",
+ "description": "SplitMix64 noises, reproduced bit for bit by a Python port of the generator.",
+ "tolerance": {
+  "rel": 0,
+  "abs": 0
+ },
+ "cases": [
+  {
+   "claim": "signal:RNG-REPRODUCIBLE",
+   "fn": "white_noise",
+   "args": [
+    8,
+    0
+   ],
+   "expected": [
+    0.7666216164272852,
+    -0.13694400590298006,
+    -0.9471324568148045,
+    0.941763956307657,
+    -0.7873066168655751,
+    -0.3453484715637485,
+    -0.6522642680806343,
+    0.543093112663134
+   ]
+  },
+  {
+   "claim": "signal:RNG-REPRODUCIBLE",
+   "fn": "white_noise",
+   "args": [
+    8,
+    42
+   ],
+   "expected": [
+    0.4831297575436466,
+    -0.6801792142461598,
+    -0.4427977394897227,
+    -0.31161856695272494,
+    -0.9239396629195076,
+    0.7364561530930647,
+    -0.5631896125756313,
+    0.6012637534270067
+   ]
+  },
+  {
+   "claim": "signal:RNG-REPRODUCIBLE",
+   "fn": "white_noise",
+   "args": [
+    5,
+    9007199254740991
+   ],
+   "expected": [
+    -0.7130947499832252,
+    -0.6190201073345638,
+    0.058742714820208874,
+    -0.48876248383712073,
+    -0.26381042554807266
+   ],
+   "note": "the largest seed JavaScript can pass exactly"
+  },
+  {
+   "claim": "signal:RNG-REPRODUCIBLE",
+   "fn": "white_noise",
+   "args": [
+    0,
+    5
+   ],
+   "expected": []
+  },
+  {
+   "claim": "signal:RNG-REPRODUCIBLE",
+   "fn": "tpdf_noise",
+   "args": [
+    8,
+    3
+   ],
+   "expected": [
+    -0.39548720288140005,
+    0.5888229152456186,
+    0.31141082794797126,
+    -0.21524700275855913,
+    -0.30339638716415807,
+    -0.027777087732531403,
+    -0.14747002320502012,
+    0.6876086919201332
+   ],
+   "note": "first 8 draws plus the next 8, each uniform in [-0.5, 0.5)"
+  },
+  {
+   "claim": "signal:RNG-REPRODUCIBLE",
+   "fn": "gaussian_noise",
+   "args": [
+    7,
+    1
+   ],
+   "expected": [
+    -0.034267321791851144,
+    -1.2926085332373185,
+    -2.5000674933698677,
+    0.9114665864092971,
+    0.08772246831488635,
+    -1.0803847120292231,
+    -2.0271348479598177
+   ],
+   "tolerance": {
+    "rel": 1e-12,
+    "abs": 1e-12
+   },
+   "note": "Box-Muller uses ln, sqrt, cos and sin"
+  }
+ ]
+}
