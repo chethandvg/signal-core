@@ -11,6 +11,7 @@ authors:
 repository-code: "https://github.com/chethandvg/signal-core"
 url: "https://chethandvg.github.io/frequencies-of-life/repos/signal-core/"
 license: Apache-2.0
+doi: 10.5281/zenodo.24038472
 version: 0.1.0
 date-released: "2026-11-07"
 keywords:
