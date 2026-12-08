@@ -6,6 +6,9 @@
 [![Proofs](https://github.com/chethandvg/signal-core/actions/workflows/proofs.yml/badge.svg)](https://github.com/chethandvg/signal-core/actions/workflows/proofs.yml)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24038472.svg)](https://doi.org/10.5281/zenodo.24038472)
+[![crates.io](https://img.shields.io/crates/v/signal-core)](https://crates.io/crates/signal-core)
+[![PyPI](https://img.shields.io/pypi/v/audio-signal-core)](https://pypi.org/project/audio-signal-core/)
+[![npm](https://img.shields.io/npm/v/@chethandvg/signal-core)](https://www.npmjs.com/package/@chethandvg/signal-core)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -48,7 +51,7 @@ A port of the DSP core of the project's earlier Python toolkit (`lifesound.py`):
 
 ```toml
 [dependencies]
-signal-core = { git = "https://github.com/chethandvg/signal-core", tag = "v0.1.0" }
+signal-core = "0.1.1"
 ```
 
 ```rust
@@ -63,10 +66,10 @@ let room = reverb(&pan(&soft, -0.3)?, 2, 1.2, 0.25, SR, 7)?;
 std::fs::write("a4.wav", write_wav(&room, 2, SR, 3)?)?;
 ```
 
-**Python** (builds the Rust core with maturin; signals come back as numpy arrays)
+**Python** (wheels for the usual Linux, macOS and Windows platforms, listed in [bindings/python](bindings/python); signals come back as numpy arrays). On PyPI the project is named `audio-signal-core`: PyPI does not accept `signal-core`, because it is too similar to `signalcore`, an unrelated project. The module to import is `signal_core`.
 
 ```bash
-pip install "git+https://github.com/chethandvg/signal-core@v0.1.0#subdirectory=bindings/python"
+pip install audio-signal-core
 ```
 
 ```python
@@ -81,10 +84,14 @@ samples, channels, sr = sc.read_wav(wav)
 sc.osc(440.0, 0.5, 0, 0.0)  # ValueError: sr must be at least 1 sample per second, got 0
 ```
 
-**JavaScript / WebAssembly** (build steps in [bindings/wasm](bindings/wasm))
+**JavaScript / WebAssembly** (the browser build is shown; in Node, `require("@chethandvg/signal-core")` gives the same functions and needs no `init()`; more in [bindings/wasm](bindings/wasm))
+
+```bash
+npm install @chethandvg/signal-core
+```
 
 ```js
-import init, { osc, adsr, reverb, write_wav } from "./pkg/web/signal_core_wasm.js";
+import init, { osc, adsr, reverb, write_wav } from "@chethandvg/signal-core/web";
 
 await init();
 const tone = osc(440, 0.5, 44100, 0);                     // Float64Array

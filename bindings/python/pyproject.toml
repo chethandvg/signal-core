@@ -3,8 +3,10 @@ requires = ["maturin>=1.16,<2"]
 build-backend = "maturin"
 
 [project]
-name = "signal-core"
-version = "0.1.0"
+# PyPI does not accept "signal-core": it is too similar to "signalcore", an unrelated project.
+# The module is still signal_core (module-name below).
+name = "audio-signal-core"
+version = "0.1.1"
 description = "Oscillators, envelopes, noise, filters, reverb and WAV I/O in Rust for Python and WebAssembly, with Lean 4 proofs about the moving-average filter and aliasing."
 readme = "README.md"
 license = "Apache-2.0"
@@ -16,6 +18,7 @@ classifiers = [
   "Programming Language :: Rust",
   "Programming Language :: Python :: 3",
   "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Multimedia :: Sound/Audio",
 ]
 
 [project.urls]
